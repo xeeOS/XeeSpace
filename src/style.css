@@ -256,8 +256,6 @@ body.theme-dark #ui-light {
   color: var(--text-muted);
 }
 
-
-
 .planet-controls {
   position: absolute;
   top: 32px;
@@ -369,6 +367,7 @@ body.theme-dark #ui-light {
 
 .spec-item span {
   /* planet color, toned down a bit */
+  color: var(--accent);
   color: color-mix(in srgb, var(--accent) 75%, #8a8a8a);
   font-weight: 700;
   text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent);

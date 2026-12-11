@@ -48,7 +48,7 @@ export function animateFact(planetKey: string): void {
   typeText(hudTitle, data.title, 40, () => {
     typeText(hudDesc, data.desc, 20, () => {
       hudSpecs.innerHTML = data.specs
-        .map(s => `<div class="spec-item">${s.label} // <span>${s.val}</span></div>`)
+        .map(s => `<div class="spec-item">${s.label}: <span>${s.val}</span></div>`)
         .join('')
       setTimeout(() => hudSpecs.classList.add('visible'), 50)
     })
