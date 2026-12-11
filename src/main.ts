@@ -79,10 +79,13 @@ btnExitPlanets.addEventListener('click', () => {
   document.documentElement.style.setProperty('--accent', '#000000')
   if (bgGlow) bgGlow.style.color = 'transparent'
 
-  // Return to whatever shape was active in the light UI (default to sphere)
-  const activeBtn = document.querySelector('.sidebar-nav .nav-item.active') as HTMLElement
-  const shape = activeBtn ? activeBtn.getAttribute('data-shape') : 'sphere'
-  morphTo(shape || 'sphere')
+  // go back to the shape that was active before (text counts too)
+  if (textGroupEl?.classList.contains('active')) {
+    morphTo('text')
+    return
+  }
+  const activeBtn = document.querySelector('.sidebar-nav .nav-item.active[data-shape]') as HTMLElement | null
+  morphTo(activeBtn?.getAttribute('data-shape') || 'sphere')
 })
 
 const planetButtons = document.querySelectorAll('.planet-nav-item')

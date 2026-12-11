@@ -503,7 +503,8 @@ body.theme-dark #ui-light {
 
 .planet-nav-item.active {
   background: var(--accent);
-  color: #fff;
+  /* dark text so it stays readable on light planet colors */
+  color: #0a0a0f;
   border-color: var(--accent);
   transform: translateX(8px);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
