@@ -328,6 +328,8 @@ body.theme-dark #ui-light {
   width: 90%;
   max-width: 800px;
   text-transform: uppercase;
+  /* just info, let clicks go through to the buttons under it */
+  pointer-events: none;
 }
 
 #hud-title {
@@ -366,9 +368,10 @@ body.theme-dark #ui-light {
 }
 
 .spec-item span {
-  color: var(--planet-accent);
+  /* planet color, toned down a bit */
+  color: color-mix(in srgb, var(--accent) 75%, #8a8a8a);
   font-weight: 700;
-  text-shadow: 0 0 8px var(--planet-accent);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .sidebar-nav .nav-item {
@@ -527,4 +530,33 @@ body.theme-dark #ui-light {
 
 .planet-nav-item.active svg {
   transform: scale(1.1);
+}
+
+/* shorter screens: tighten both menus so they fit between the logo and the mode button */
+@media (max-height: 740px) {
+  .sidebar-nav,
+  .planet-nav {
+    gap: 6px;
+  }
+
+  .sidebar-nav .nav-item,
+  .planet-nav-item,
+  .mode-toggle {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 600px) {
+  .sidebar-nav,
+  .planet-nav {
+    gap: 4px;
+  }
+
+  .sidebar-nav .nav-item,
+  .planet-nav-item,
+  .mode-toggle {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
 }
