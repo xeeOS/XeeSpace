@@ -11,127 +11,6 @@ const SWAY_AMP = 0.06
 const SWAY_F1 = 0.31
 const SWAY_F2 = 0.19
 
-// ── UI Data & Types ───────────────────────────────────────────────────────────
-interface PlanetSpec {
-  label: string;
-  val: string;
-}
-
-interface PlanetInfo {
-  title: string;
-  desc: string;
-  glowColor: string;
-  accentColor: string;
-  specs: PlanetSpec[];
-}
-
-const planetData: Record<string, PlanetInfo> = {
-  nebula: {
-    title: "STELLAR NURSERY",
-    desc: "A vast cloud of dust and gas; the birthplace of stars.",
-    glowColor: "#16102b",
-    accentColor: "#9d7cff",
-    specs: [
-      { label: "COMPOSITION", val: "H, He, DUST" },
-      { label: "TEMP", val: "-260°C TO 10,000°C" },
-      { label: "SCALE", val: "LIGHT-YEARS" }
-    ]
-  },
-  mercury: {
-    title: "MERCURY",
-    desc: "The smallest planet, scorched and closest to our sun.",
-    glowColor: "#1a1310",
-    accentColor: "#b8b8b8",
-    specs: [
-      { label: "RADIUS", val: "2,439 KM" },
-      { label: "DIST", val: "58M KM" },
-      { label: "ORBIT", val: "88 DAYS" }
-    ]
-  },
-  venus: {
-    title: "VENUS",
-    desc: "A toxic atmosphere causing a runaway greenhouse effect.",
-    glowColor: "#1f1606",
-    accentColor: "#ffc16b",
-    specs: [
-      { label: "RADIUS", val: "6,052 KM" },
-      { label: "DIST", val: "108M KM" },
-      { label: "SURFACE TEMP", val: "465°C" }
-    ]
-  },
-  earth: {
-    title: "EARTH",
-    desc: "Our home, the only known harbor of life.",
-    glowColor: "#06131c",
-    accentColor: "#6bb0ff",
-    specs: [
-      { label: "RADIUS", val: "6,371 KM" },
-      { label: "DIST", val: "150M KM" },
-      { label: "AGE", val: "4.5B YEARS" }
-    ]
-  },
-  mars: {
-    title: "MARS",
-    desc: "The Red Planet, dusty, cold, and desert-like.",
-    glowColor: "#1f0804",
-    accentColor: "#ff5e40",
-    specs: [
-      { label: "RADIUS", val: "3,390 KM" },
-      { label: "DIST", val: "228M KM" },
-      { label: "MOONS", val: "2" }
-    ]
-  },
-  jupiter: {
-    title: "JUPITER",
-    desc: "A massive gas giant, the largest planet in our system.",
-    glowColor: "#1c120a",
-    accentColor: "#ffaa70",
-    specs: [
-      { label: "RADIUS", val: "69,911 KM" },
-      { label: "DIST", val: "778M KM" },
-      { label: "MOONS", val: "95" }
-    ]
-  },
-  saturn: {
-    title: "SATURN",
-    desc: "Adorned with a dazzling, complex ring system of ice and rock.",
-    glowColor: "#1a1708",
-    accentColor: "#ffe170",
-    specs: [
-      { label: "RADIUS", val: "58,232 KM" },
-      { label: "DIST", val: "1.4B KM" },
-      { label: "MAIN RINGS", val: "7" }
-    ]
-  },
-  uranus: {
-    title: "URANUS",
-    desc: "An ice giant that rotates almost completely on its side.",
-    glowColor: "#061517",
-    accentColor: "#70fffa",
-    specs: [
-      { label: "RADIUS", val: "25,362 KM" },
-      { label: "DIST", val: "2.9B KM" },
-      { label: "TILT", val: "97.7°" }
-    ]
-  },
-  neptune: {
-    title: "NEPTUNE",
-    desc: "Dark, incredibly cold, and whipped by supersonic winds.",
-    glowColor: "#070a24",
-    accentColor: "#708cff",
-    specs: [
-      { label: "RADIUS", val: "24,622 KM" },
-      { label: "DIST", val: "4.5B KM" },
-      { label: "WIND SPEED", val: "2,000 KM/H" }
-    ]
-  }
-}
-
-const hudTitle = document.getElementById('hud-title') as HTMLElement | null
-const hudDesc = document.getElementById('hud-desc') as HTMLElement | null
-const hudSpecs = document.getElementById('hud-specs') as HTMLElement | null
-const bgGlow = document.getElementById('bg-glow') as HTMLElement | null
-
 //Text Shape generator
 const textPoints: { x: number, y: number }[] = [];
 function generateTextPixels() {
@@ -216,64 +95,6 @@ export function refreshText(str: string): void {
     targetCols[ix] = colTmp.r
     targetCols[ix + 1] = colTmp.g
     targetCols[ix + 2] = colTmp.b
-  }
-}
-
-const root = document.documentElement
-
-let typeTimeouts: number[] = []
-
-function clearTyper(): void {
-  typeTimeouts.forEach(clearTimeout)
-  typeTimeouts = []
-}
-
-function typeText(element: HTMLElement, text: string, speed: number, callback?: () => void): void {
-  element.innerHTML = ""
-  let i = 0
-  function nextChar() {
-    if (i < text.length) {
-      const cursor = Math.random() > 0.5 ? '█' : '<span style="opacity:0">█</span>'
-      element.innerHTML = text.substring(0, i + 1) + cursor
-      i++
-      typeTimeouts.push(window.setTimeout(nextChar, speed))
-    } else {
-      element.innerHTML = text
-      if (callback) callback()
-    }
-  }
-  nextChar()
-}
-
-function animateFact(planetName: string): void {
-  clearTyper()
-  const data = planetData[planetName]
-  if (!data) return
-
-  // Sync the background ambient glow
-  if (bgGlow) bgGlow.style.color = data.glowColor
-
-  // Sync the HUD text glow/accent color via CSS Variables
-  if (root) root.style.setProperty('--accent', data.accentColor)
-
-  if (hudTitle) hudTitle.innerHTML = ""
-  if (hudDesc) hudDesc.innerHTML = ""
-  if (hudSpecs) {
-    hudSpecs.innerHTML = ""
-    hudSpecs.classList.remove('visible')
-  }
-
-  if (hudTitle && hudDesc && hudSpecs) {
-    typeText(hudTitle, data.title, 40, () => {
-      typeText(hudDesc, data.desc, 20, () => {
-        const specsHtml = data.specs.map(s =>
-          `<div class="spec-item">${s.label} // <span>${s.val}</span></div>`
-        ).join('')
-
-        hudSpecs.innerHTML = specsHtml
-        setTimeout(() => hudSpecs.classList.add('visible'), 50)
-      })
-    })
   }
 }
 
@@ -398,9 +219,6 @@ export function morphTo(planetName: string): void {
   currentPlanet = planetName
 
   const colTmp = new THREE.Color()
-
-  // Trigger the UI animation!
-  animateFact(planetName)
 
   for (let i = 0; i < N; i++) {
     const isSurface = i < N * 0.6
