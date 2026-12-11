@@ -199,22 +199,53 @@ body.theme-dark #ui-light {
   font-weight: 600;
 }
 
-.enter-planets {
+/* planets mode / back to sandbox, same spot and size on both pages */
+.mode-toggle {
   position: absolute;
   bottom: 80px;
   left: 32px;
-  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 160px;
-  justify-content: space-between;
-  color: #6b7280;
+  padding: 12px 16px;
+  border-radius: 12px;
   border: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.enter-planets:hover {
+.mode-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mode-toggle:hover {
   border-color: rgba(0, 0, 0, 0.8);
   color: #000;
   transform: translateX(4px);
   background: rgba(255, 255, 255, 0.9);
+}
+
+#ui-dark .mode-toggle {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#ui-dark .mode-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .footer-credits {
@@ -226,26 +257,6 @@ body.theme-dark #ui-light {
 }
 
 
-#btn-exit-planets {
-  position: absolute;
-  top: 32px;
-  left: 32px;
-  background: transparent;
-  color: var(--planet-muted);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-#btn-exit-planets:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
 
 .planet-controls {
   position: absolute;
@@ -442,6 +453,10 @@ body.theme-dark #ui-light {
   text-decoration: underline;
 }
 
+#ui-dark .footer-credits:hover {
+  color: #fff;
+}
+
 .github-link {
   display: flex;
   align-items: center;
@@ -463,14 +478,14 @@ body.theme-dark #ui-light {
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .planet-nav-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
