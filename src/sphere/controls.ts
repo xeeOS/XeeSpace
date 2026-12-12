@@ -1,7 +1,4 @@
-/**
- * Controls module — owns all pointer/touch/wheel state.
- * Call init() once, then read the exported state object every frame.
- */
+// mouse, touch and wheel input. call init() once then read state every frame
 
 import * as THREE from 'three'
 
@@ -37,7 +34,6 @@ export function init(): void {
       const dx = e.clientX - lastMX
       const dy = e.clientY - lastMY
       
-      // FIX: Changed -= to +=
       state.rotY  += dx * 0.005
       state.rotX  += dy * 0.005
       
@@ -65,7 +61,7 @@ export function init(): void {
     state.targetZoom = Math.max(3.5, Math.min(15, state.targetZoom + e.deltaY * 0.006))
   }, { passive: false })
 
-  //Touch
+  // touch
   window.addEventListener('touchstart', (e: TouchEvent) => {
     if (e.touches.length === 1) {
       state.isDrag = true
@@ -110,9 +106,7 @@ export function init(): void {
   })
 }
 
-/**
- * Call once per frame (before rendering) to apply inertia and zoom easing.
- */
+// run every frame before rendering, handles spin slowdown and zoom easing
 export function tick(): void {
   if (state.isDrag) {
     state.vRotX *= 0.8

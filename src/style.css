@@ -199,7 +199,7 @@ body.theme-dark #ui-light {
   font-weight: 600;
 }
 
-/* planets mode / back to sandbox, same spot and size on both pages */
+/* planets mode / sandbox mode button */
 .mode-toggle {
   position: absolute;
   bottom: 80px;
@@ -326,7 +326,7 @@ body.theme-dark #ui-light {
   width: 90%;
   max-width: 800px;
   text-transform: uppercase;
-  /* just info, let clicks go through to the buttons under it */
+  /* let clicks through to the buttons under it */
   pointer-events: none;
 }
 
@@ -428,7 +428,7 @@ body.theme-dark #ui-light {
   overflow: hidden;
 }
 
-/* Fix: stay white when active */
+/* text box stays white when active */
 .sidebar-nav .nav-item-group.nav-item.active {
   background: rgba(255, 255, 255, 0.9);
   border-color: rgba(0, 0, 0, 0.2);
@@ -472,7 +472,7 @@ body.theme-dark #ui-light {
   /* prevent double underline on the icon */
 }
 
-/* Planet Nav Sidebar */
+/* planet menu */
 .planet-nav {
   position: absolute;
   top: 50%;
@@ -520,7 +520,7 @@ body.theme-dark #ui-light {
 
 .planet-nav-item.active {
   background: var(--accent);
-  /* dark text so it stays readable on light planet colors */
+  /* dark text so it reads on light colors */
   color: #0a0a0f;
   border-color: var(--accent);
   transform: translateX(8px);
@@ -531,7 +531,7 @@ body.theme-dark #ui-light {
   transform: scale(1.1);
 }
 
-/* shorter screens: tighten both menus so they fit between the logo and the mode button */
+/* short screens, tighten the menus so they don't hit the mode button */
 @media (max-height: 740px) {
   .sidebar-nav,
   .planet-nav {

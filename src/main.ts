@@ -2,30 +2,26 @@ import './style.css'
 import { renderer, scene, camera, group, morphTo, updateText, tick as tickParticles } from './sphere/particles'
 
 import { init as initControls, tick as tickControls, state } from './sphere/controls'
-//import { renderer, scene, camera, group, morphTo, tick as tickParticles } from './sphere/particles'
 import { animateFact, onPlanetSelect } from './sphere/ui'
 
 initControls()
 
-// 1. Initial State (Light Theme / B&W / Sphere)
+// start in light mode on the sphere
 document.documentElement.style.setProperty('--accent', '#000000')
 const bgGlow = document.getElementById('bg-glow')
 if (bgGlow) bgGlow.style.color = 'transparent'
 
-morphTo('sphere') // Boot cleanly into monochrome shape
+morphTo('sphere')
 
 const shapeButtons = document.querySelectorAll('.sidebar-nav .nav-item[data-shape]')
 
 shapeButtons.forEach(btn => {
   btn.addEventListener('click', (e) => {
-    // Remove active class from all shape buttons
     shapeButtons.forEach(b => b.classList.remove('active'))
 
-    // Add active class to clicked button
     const target = e.currentTarget as HTMLElement
     target.classList.add('active')
 
-    // Morph to the selected shape
     const shape = target.getAttribute('data-shape')
     if (shape) morphTo(shape)
   })
@@ -51,12 +47,11 @@ textInput?.addEventListener('input', () => {
   morphTo('text')
 })
 
-// Enter key as shortcut
 textInput?.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') activateText()
 })
 
-// Deactivate text group when another shape is picked
+// picking a shape turns text off
 shapeButtons.forEach(btn => {
   btn.addEventListener('click', () => textGroupEl?.classList.remove('active'))
 })
@@ -75,7 +70,7 @@ btnEnterPlanets.addEventListener('click', () => {
 btnExitPlanets.addEventListener('click', () => {
   document.body.classList.replace('theme-dark', 'theme-light')
 
-  // Strip colors, return to purely Black & White
+  // back to black and white
   document.documentElement.style.setProperty('--accent', '#000000')
   if (bgGlow) bgGlow.style.color = 'transparent'
 
@@ -102,7 +97,7 @@ planetButtons.forEach(btn => {
   })
 })
 
-//Render loop
+// render loop
 function animate(time: number = 0): void {
   requestAnimationFrame(animate)
 
@@ -117,9 +112,7 @@ function animate(time: number = 0): void {
 
   tickParticles(t, state.mouse.x, state.mouse.y, state.isDrag)
 
-  // Render the scene
   renderer.render(scene, camera)
 }
 
-// Start the loop
 animate()

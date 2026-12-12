@@ -1,7 +1,4 @@
-/**
- * Planet data: HUD facts, background glow color, accent color, and spec table.
- * Add or edit entries here to extend the dropdown without touching any other file.
- */
+// planet info for the hud plus the glow and accent colors
 
 interface PlanetData {
   title: string;
