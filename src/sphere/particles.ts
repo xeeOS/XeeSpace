@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-// ── Constants ─────────────────────────────────────────────────────────────────
+// constants
 const N = 5200
 const R = 2.0
 const SPRING = 0.08
@@ -11,7 +11,7 @@ const SWAY_AMP = 0.06
 const SWAY_F1 = 0.31
 const SWAY_F2 = 0.19
 
-//Text Shape generator
+// text shape
 const textPoints: { x: number, y: number }[] = [];
 function generateTextPixels() {
   const c = document.createElement('canvas');
@@ -30,7 +30,6 @@ function generateTextPixels() {
   const data = ctx.getImageData(0, 0, 200, 80).data;
   for (let y = 0; y < 80; y++) {
     for (let x = 0; x < 200; x++) {
-      // If the pixel is white, save its coordinate
       if (data[(y * 200 + x) * 4] > 128) {
         textPoints.push({ x: (x - 100) * 0.04, y: -(y - 40) * 0.04 });
       }
@@ -57,12 +56,11 @@ export function updateText(str: string): void {
     for (let x = 0; x < 200; x++)
       if (data[(y * 200 + x) * 4] > 128)
         textPoints.push({ x: (x - 100) * 0.04, y: -(y - 40) * 0.04 })
-  // Reset so morphTo('text') fires even if text shape is already active
+  // reset so morphTo('text') still runs if text is already showing
   currentPlanet = ''
 }
 
 export function refreshText(str: string): void {
-  // Rebuild the pixel map
   textPoints.length = 0
   const c = document.createElement('canvas')
   c.width = 200; c.height = 80
@@ -81,7 +79,7 @@ export function refreshText(str: string): void {
       if (data[(y * 200 + x) * 4] > 128)
         textPoints.push({ x: (x - 100) * 0.04, y: -(y - 40) * 0.04 })
 
-  // Only retarget particles if already in text mode (no burst, just smooth spring)
+  // only move particles if text is showing, no burst
   if (currentPlanet !== 'text') return
   const colTmp = new THREE.Color(0x222222)
   for (let i = 0; i < N; i++) {
@@ -98,7 +96,7 @@ export function refreshText(str: string): void {
   }
 }
 
-// ── Renderer + scene setup ────────────────────────────────────────────────────
+// renderer + scene
 const canvas = document.getElementById('canvas') as HTMLCanvasElement
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -115,7 +113,7 @@ export function resize(): void {
 window.addEventListener('resize', resize)
 resize()
 
-// ── Particle buffers ──────────────────────────────────────────────────────────
+// particle buffers
 const pos = new Float32Array(N * 3)
 const orig = new Float32Array(N * 3)
 const targetOrig = new Float32Array(N * 3)
@@ -159,7 +157,7 @@ for (let i = 0; i < N; i++) {
   targetCols[i * 3 + 2] = cols[i * 3 + 2]
 }
 
-// ── Geometry + shader material ────────────────────────────────────────────────
+// geometry + shader
 const geo = new THREE.BufferGeometry()
 geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
 geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1))
@@ -189,11 +187,9 @@ const mat = new THREE.ShaderMaterial({
     void main(){
       float d = length(gl_PointCoord - vec2(0.5));
       if(d > 0.5) discard;
-      
-      // Kept the soft edge, but removed the harsh exponential falloff
+
       float a = smoothstep(0.5, 0.1, d) * vA; 
-      
-      // Boosted the final alpha multiplier from 0.8 to 1.2 to make them pop
+
       gl_FragColor = vec4(vCol, a * 2.8); 
     }`,
 })
@@ -202,7 +198,7 @@ export const group = new THREE.Group()
 group.add(new THREE.Points(geo, mat))
 scene.add(group)
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// helpers
 function spherical(r: number, theta: number, phi: number) {
   return [
     r * Math.sin(phi) * Math.cos(theta),
@@ -211,7 +207,7 @@ function spherical(r: number, theta: number, phi: number) {
   ]
 }
 
-// ── Morphology ────────────────────────────────────────────────────────────────
+// shapes
 let currentPlanet: string = ''
 
 export function morphTo(planetName: string): void {
@@ -312,7 +308,7 @@ export function morphTo(planetName: string): void {
         targetOrig[ix] = (Math.random() - 0.5) * 3;
         targetOrig[iy] = (Math.random() - 0.5) * 3;
         targetOrig[iz] = (Math.random() - 0.5) * 3;
-        colTmp.setHex(0x222222); // Sleek Black/Dark Grey
+        colTmp.setHex(0x222222);
         targetCols[ix] = colTmp.r; targetCols[iy] = colTmp.g; targetCols[iz] = colTmp.b;
         continue;
 
@@ -364,18 +360,18 @@ export function morphTo(planetName: string): void {
 
       case 'heart': {
         const t = Math.random() * Math.PI * 2;
-        const r = Math.random(); // Uniform distribution for volume
+        const r = Math.random();
 
         const hx = 16 * Math.pow(Math.sin(t), 3);
         const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
 
-        // Pushes more particles towards the center for density
+        // more particles toward the middle
         const fill = Math.pow(r, 0.6);
 
         targetOrig[ix] = hx * 0.12 * fill;
         targetOrig[iy] = hy * 0.12 * fill;
 
-        // 3D Bulge: Thicker in the middle, tapering to 0 at the smooth edges
+        // thicker in the middle, thin at the edges
         const bulge = Math.sqrt(1 - fill * fill);
         targetOrig[iz] = (Math.random() - 0.5) * 1.5 * bulge;
 
@@ -385,12 +381,11 @@ export function morphTo(planetName: string): void {
       }
 
       case 'text': {
-        // Pulls from the canvas text 
         if (textPoints.length > 0) {
           const pt = textPoints[Math.floor(Math.random() * textPoints.length)];
           targetOrig[ix] = pt.x + (Math.random() - 0.5) * 0.05;
           targetOrig[iy] = pt.y + (Math.random() - 0.5) * 0.05;
-          targetOrig[iz] = (Math.random() - 0.5) * 0.3; // Adds a little 3D depth to the letters
+          targetOrig[iz] = (Math.random() - 0.5) * 0.3; // bit of depth
         }
         colTmp.setHex(0x222222);
         targetCols[ix] = colTmp.r; targetCols[iy] = colTmp.g; targetCols[iz] = colTmp.b;
@@ -414,7 +409,7 @@ export function morphTo(planetName: string): void {
   geo.attributes.aSize.needsUpdate = true
 }
 
-// ── Per-frame update (called from main loop) ──────────────────────────────────
+// per frame update
 const raycaster = new THREE.Raycaster()
 const zPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)
 const invMat = new THREE.Matrix4()
@@ -429,7 +424,6 @@ export function tick(t: number, mouseX: number, mouseY: number, isDrag: boolean)
   group.userData.swayY = swayY
 
   let lh = null
-  // FIX: removed `!isDrag` check so Gravity Well physics trigger even while dragging
   if (mouseX !== -99) {
     const mouseVec = new THREE.Vector2(mouseX, mouseY)
     raycaster.setFromCamera(mouseVec, camera)
@@ -466,11 +460,10 @@ export function tick(t: number, mouseX: number, mouseY: number, isDrag: boolean)
         const interactionRadius = 2.0;
         const repelRadiusSq = interactionRadius * interactionRadius;
 
-        // Smooth, gentle repel that doesn't freak out on click/drag
+        // soft push away from the mouse
         if (distSq < repelRadiusSq) {
           const force = 0.6 * Math.pow(1 - dist / interactionRadius, 2);
 
-          // Gently push particles out of the way of the mouse
           fx += (dx / dist) * force;
           fy += (dy / dist) * force;
           fz += (dz / dist) * force;
